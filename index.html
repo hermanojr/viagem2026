@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1D9E75">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Viagem em Família — Ago 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f5f5f0;--bg3:#efefea;
+  --txt:#1a1a1a;--txt2:#666660;--txt3:#999990;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+  --green:#1D9E75;--green-bg:#EAF3DE;--green-txt:#27500A;
+  --amber:#EF9F27;--amber-bg:#FAEEDA;--amber-txt:#633806;
+  --blue:#378ADD;--blue-bg:#E6F1FB;--blue-txt:#0C447C;
+  --red:#E24B4A;--red-bg:#FCEBEB;--red-txt:#791F1F;
+  --radius:12px;--radius-sm:8px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;
+    --txt:#f2f2f7;--txt2:#aeaeb2;--txt3:#636366;
+    --border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);
+    --green-bg:#0a3020;--green-txt:#9FE1CB;
+    --amber-bg:#3a2000;--amber-txt:#FAC775;
+    --blue-bg:#0a2040;--blue-txt:#85B7EB;
+    --red-bg:#3a0a0a;--red-txt:#F09595;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--txt);min-height:100vh}
+.app{max-width:480px;margin:0 auto;padding-bottom:80px;min-height:100vh;background:var(--bg3)}
+.topbar{background:var(--bg);border-bottom:0.5px solid var(--border);padding:14px 16px 10px;position:sticky;top:0;z-index:10}
+.topbar-title{font-size:17px;font-weight:600;color:var(--txt)}
+.topbar-sub{font-size:12px;color:var(--txt2);margin-top:2px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--bg);border-top:0.5px solid var(--border);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;padding:8px 4px 10px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--txt2);transition:color .15s}
+.nav-btn.active{color:var(--green)}
+.nav-btn i{font-size:22px}
+.section{display:none;padding:12px 16px}
+.section.active{display:block}
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
+.card-title{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600}
+.b-green{background:var(--green-bg);color:var(--green-txt)}
+.b-amber{background:var(--amber-bg);color:var(--amber-txt)}
+.b-blue{background:var(--blue-bg);color:var(--blue-txt)}
+.b-red{background:var(--red-bg);color:var(--red-txt)}
+.b-gray{background:var(--bg2);color:var(--txt2)}
+.row{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
+.time{font-size:11px;font-weight:600;color:var(--txt2);min-width:42px;padding-top:1px}
+.desc{font-size:13px;color:var(--txt);flex:1;line-height:1.4}
+.desc small{display:block;font-size:11px;color:var(--txt2);margin-top:2px;line-height:1.3}
+.alert-box{border-left:3px solid var(--amber);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--amber-txt);background:var(--amber-bg);line-height:1.5}
+.ok-box{border-left:3px solid var(--green);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--green-txt);background:var(--green-bg);line-height:1.5}
+.info-box{border-left:3px solid var(--blue);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--blue-txt);background:var(--blue-bg);line-height:1.5}
+.section-tag{font-size:11px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px;padding:0 2px}
+.flight-route{display:flex;align-items:center;gap:6px;margin:8px 0 4px}
+.ap-code{font-size:20px;font-weight:600;color:var(--txt);line-height:1}
+.ap-time{font-size:12px;color:var(--txt2);margin-top:2px}
+.route-mid{flex:1;text-align:center}
+.route-line{height:0.5px;background:var(--border2);width:100%;margin:2px 0}
+.route-dur{font-size:10px;color:var(--txt3)}
+.fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:var(--bg2);border-radius:var(--radius-sm);padding:10px 12px}
+.stat-label{font-size:11px;color:var(--txt2);margin-bottom:3px}
+.stat-value{font-size:18px;font-weight:600;color:var(--txt)}
+.progress-bar{height:5px;border-radius:3px;background:var(--bg3);overflow:hidden;margin-bottom:4px}
+.progress-fill{height:100%;border-radius:3px;background:var(--green);transition:width .4s}
+.person-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.person-row:last-child{border-bottom:none}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.person-info{flex:1}
+.person-name{font-size:13px;font-weight:600;color:var(--txt)}
+.person-sub{font-size:11px;color:var(--txt2);margin-top:1px}
+.p-badge{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600}
+.paid{background:var(--green-bg);color:var(--green-txt)}
+.pending{background:var(--amber-bg);color:var(--amber-txt)}
+.day-header{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+.day-dot{width:30px;height:30px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--green-txt);flex-shrink:0}
+.day-tit{font-size:13px;font-weight:600;color:var(--txt)}
+.day-sub-txt{font-size:11px;color:var(--txt2)}
+.check-cat{font-size:11px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 5px;padding:0 2px}
+.check-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--border);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.check-item:last-child{border-bottom:none}
+.check-box{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.check-box.done{background:var(--green);border-color:var(--green)}
+.check-box i{font-size:14px;color:white;display:none}
+.check-box.done i{display:block}
+.check-label{font-size:13px;color:var(--txt);flex:1;line-height:1.3}
+.check-label.done{color:var(--txt3);text-decoration:line-through}
+.emerg-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.emerg-row:last-child{border-bottom:none}
+.emerg-icon{width:38px;height:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.emerg-name{font-size:13px;font-weight:600;color:var(--txt)}
+.emerg-num{font-size:12px;color:var(--txt2)}
+.call-btn{font-size:12px;padding:6px 12px;border-radius:20px;border:1px solid var(--border2);background:none;cursor:pointer;color:var(--txt);font-weight:600;text-decoration:none;display:inline-block;white-space:nowrap}
+.inp{width:100%;margin-bottom:8px;font-size:14px;padding:10px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--txt);outline:none}
+.inp:focus{border-color:var(--green)}
+.btn-primary{width:100%;padding:12px;font-size:14px;font-weight:600;background:var(--green);color:white;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:opacity .15s}
+.btn-primary:active{opacity:.8}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:11px;padding:4px 10px;border-radius:20px;background:var(--bg2);color:var(--txt2);border:0.5px solid var(--border)}
+.check-progress{font-size:12px;color:var(--txt2);margin-bottom:10px}
+select.inp option{background:var(--bg);color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="topbar-title">✈️ Viagem em Família</div>
+    <div class="topbar-sub">Buenos Aires · Colônia · Montevidéu · Santiago · SP — Ago 2026</div>
+  </div>
+
+  <!-- VOOS -->
+  <div class="section active" id="sec-voos">
+    <div class="pills">
+      <span class="pill">14 a 30/ago/2026</span>
+      <span class="pill">7 viajantes</span>
+      <span class="pill">4 cidades</span>
+    </div>
+    <div class="section-tag">Ida — Recife para Buenos Aires</div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plane"></i> G3 1885 + G3 7652 <span class="badge b-amber">14/08</span></div>
+      <div class="flight-route">
+        <div><div class="ap-code">REC</div><div class="ap-time">02:15</div></div>
+        <div class="route-mid"><div class="route-line"></div><div class="route-dur">Escala GIG 3h35</div></div>
+        <div><div class="ap-code">GIG</div><div class="ap-time">05:20</div></div>
+        <div class="route-mid"><div class="route-line"></div><div class="route-dur">GOL 3h30</div></div>
+        <div><div class="ap-code">EZE</div><div class="ap-time">12:25</div></div>
+      </div>
+      <div class="alert-box">⏰ Saída 02:15 da madrugada. Sair de casa às 23h do dia 13/08. Solicitar assistência especial para idosos no check-in.</div>
+    </div>
+    <div class="section-tag">Buenos Aires → Santiago</div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plane"></i> LA543 LATAM <span class="badge b-green">21/08 · Direto</span></div>
+      <div class="flight-route">
+        <div><div class="ap-code">AEP</div><div class="ap-time">12:15</div></div>
+        <div class="route-mid"><div class="route-line"></div><div class="route-dur">2h10 direto</div></div>
+        <div><div class="ap-code">SCL</div><div class="ap-time">13:25</div></div>
+      </div>
+      <div class="alert-box">⚠️ Parte do AEP (Aeroparque Jorge Newbery), NÃO do EZE (Ezeiza)! São aeroportos diferentes em Buenos Aires.</div>
+    </div>
+    <div class="section-tag">Santiago → São Paulo</div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plane"></i> G3 3357 + G3 3000 <span class="badge b-amber">27/08</span></div>
+      <div class="flight-route">
+        <div><div class="ap-code">SCL</div><div class="ap-time">14:35</div></div>
+        <div class="route-mid"><div class="route-line"></div><div class="route-dur">Escala AEP ~2h</div></div>
+        <div><div class="ap-code">AEP</div><div class="ap-time">~16:35</div></div>
+        <div class="route-mid"><div class="route-line"></div><div class="route-dur">Aerolíneas</div></div>
+        <div><div class="ap-code">GRU</div><div class="ap-time">22:25</div></div>
+      </div>
+      <div class="alert-box">⚠️ Conexão ~2h em Buenos Aires. Confirmar com a Aerolíneas se é bilhete único (conexão protegida).</div>
+    </div>
+    <div class="section-tag">São Paulo → Recife</div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plane"></i> AD 4152 Azul <span class="badge b-green">29/08 · Direto</span></div>
+      <div class="flight-route">
+        <div><div class="ap-code">GRU</div><div class="ap-time">22:55</div></div>
+        <div class="route-mid"><div class="route-line"></div><div class="route-dur">3h direto</div></div>
+        <div><div class="ap-code">REC</div><div class="ap-time">01:55+1</div></div>
+      </div>
+      <div class="ok-box">🏠 Chegada em Recife na madrugada de 30/08. Fim da viagem!</div>
+    </div>
+    <div class="section-tag">Balsas Buquebus — Uruguai</div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-ship"></i> Travessias 17 e 18/08</div>
+      <div class="row"><span class="time">17/08</span><div class="desc">08:30 — Balsa BA → Colônia del Sacramento<small>Terminal Puerto Madero · chegar às 07:30 para check-in e emigração</small></div></div>
+      <div class="row"><span class="time">17/08</span><div class="desc">16:00 — Van privada Colônia → Montevidéu (~2h)<small>Reservar van para 7 pessoas com antecedência</small></div></div>
+      <div class="row"><span class="time">18/08</span><div class="desc">~16:00 — Balsa MVD → Buenos Aires (~3h)<small>Chegada em BA ~19:00 · transfer para o Airbnb</small></div></div>
+      <div class="alert-box">🚨 RESERVAR JÁ em buquebus.com — selecionar assistência especial para idosos no embarque!</div>
+    </div>
+  </div>
+
+  <!-- ROTEIRO -->
+  <div class="section" id="sec-roteiro">
+    <div class="day-header"><div class="day-dot">13</div><div><div class="day-tit">Qui 13/08 — Véspera</div><div class="day-sub-txt">Recife</div></div></div>
+    <div class="card"><div class="row"><span class="time">23:00</span><div class="desc">Saída de casa para o Aeroporto do Recife<small>Chegar ao REC às 00:30 — check-in do voo das 02:15</small></div></div></div>
+
+    <div class="day-header"><div class="day-dot">14</div><div><div class="day-tit">Qui 14/08 — Chegada</div><div class="day-sub-txt">Em trânsito → Buenos Aires</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">02:15</span><div class="desc">G3 1885 REC → GIG<small>Embarque prioritário para idosos (+65 anos)</small></div></div>
+      <div class="row"><span class="time">08:55</span><div class="desc">G3 7652 GIG → EZE</div></div>
+      <div class="row"><span class="time">12:25</span><div class="desc">Chegada em Buenos Aires (EZE)<small>Transfer privado aeroporto → Airbnb</small></div></div>
+      <div class="row"><span class="time">Noite</span><div class="desc">Descanso total + jantar leve em casa<small>Comprar frutas e opções sem açúcar no mercado</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">15</div><div><div class="day-tit">Sex 15/08 — Aclimatação</div><div class="day-sub-txt">Buenos Aires</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:00</span><div class="desc">Puerto Madero — calçadão plano à beira-rio<small>Caminhada curta. Ideal para idosos. 1h com paradas.</small></div></div>
+      <div class="row"><span class="time">12:30</span><div class="desc">Almoço — Siga La Vaca<small>Rodízio de carnes, opções variadas para diabéticos</small></div></div>
+      <div class="row"><span class="time">14:00</span><div class="desc">Reserva Ecológica Costanera Sur<small>Área verde e plana. Entrada gratuita.</small></div></div>
+      <div class="row"><span class="time">20:00</span><div class="desc">Jantar — Parrilla Don Ernesto (San Telmo)<small>Cardápio variado, opções para restrições alimentares</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">16</div><div><div class="day-tit">Sáb 16/08 — Cultural</div><div class="day-sub-txt">Buenos Aires</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:30</span><div class="desc">La Boca — Caminito<small>Rua curta e colorida. Atenção a pertences.</small></div></div>
+      <div class="row"><span class="time">12:30</span><div class="desc">Almoço — El Obrero (La Boca)</div></div>
+      <div class="row"><span class="time">14:00</span><div class="desc">Palermo — Parque Rosedal / Bus Turístico<small>Bus Turístico ideal para mobilidade reduzida</small></div></div>
+      <div class="row"><span class="time">20:30</span><div class="desc">Show de Tango — Café de los Angelitos<small>Sentado, sem participação. USD 70-100/pessoa. Reservar!</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">17</div><div><div class="day-tit">Dom 17/08 — Colônia + Montevidéu</div><div class="day-sub-txt">Uruguai</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">06:30</span><div class="desc">Transfer do Airbnb para Terminal Buquebus (Puerto Madero)</div></div>
+      <div class="row"><span class="time">08:30</span><div class="desc">Balsa BA → Colônia del Sacramento (~1h15)<small>Assist. para idosos no embarque — solicitar com antecedência</small></div></div>
+      <div class="row"><span class="time">09:45</span><div class="desc">Barrio Histórico UNESCO + Farol de Colônia<small>⚠️ Ruas de pedra! Calçado firme e antiderrapante para a avó.</small></div></div>
+      <div class="row"><span class="time">12:30</span><div class="desc">Almoço — El Drugstore ou Pulpería de los Faroles</div></div>
+      <div class="row"><span class="time">14:30</span><div class="desc">Plaza Mayor + Museu Municipal (sentado, coberto)</div></div>
+      <div class="row"><span class="time">16:00</span><div class="desc">Van privada Colônia → Montevidéu (~2h)</div></div>
+      <div class="row"><span class="time">18:30</span><div class="desc">Check-in hotel Montevidéu + jantar leve</div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">18</div><div><div class="day-tit">Seg 18/08 — Montevidéu + Volta</div><div class="day-sub-txt">Uruguai → Buenos Aires</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:30</span><div class="desc">Rambla de Montevidéu (trecho curto)<small>Flat e acessível. 30 min a pé.</small></div></div>
+      <div class="row"><span class="time">11:00</span><div class="desc">Almoço — Mercado del Puerto<small>Parrilla uruguaia tradicional. Chegar cedo.</small></div></div>
+      <div class="row"><span class="time">13:00</span><div class="desc">Ciudad Vieja — Plaza Independencia + Catedral<small>Praças com bancos para descanso frequente</small></div></div>
+      <div class="row"><span class="time">14:30</span><div class="desc">Check-out hotel + guardar bagagem</div></div>
+      <div class="row"><span class="time">15:00</span><div class="desc">Transfer para Terminal Buquebus Montevidéu</div></div>
+      <div class="row"><span class="time">~16:00</span><div class="desc">Balsa MVD → Buenos Aires (~3h)</div></div>
+      <div class="row"><span class="time">~19:30</span><div class="desc">Chegada BA + transfer Airbnb<small>Jantar leve / delivery em casa</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">19</div><div><div class="day-tit">Ter 19/08 — Descanso</div><div class="day-sub-txt">Buenos Aires</div></div></div>
+    <div class="card"><div class="row"><span class="time">Dia</span><div class="desc">Dia livre para descanso<small>Galerías Pacífico — shopping acessível, aquecido e com elevadores</small></div></div></div>
+
+    <div class="day-header"><div class="day-dot">20</div><div><div class="day-tit">Qua 20/08 — Último dia BA</div><div class="day-sub-txt">Buenos Aires</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:00</span><div class="desc">Cemitério da Recoleta (entrada gratuita)<small>Flat e histórico. Ver túmulo de Evita Perón. ~1h30.</small></div></div>
+      <div class="row"><span class="time">11:30</span><div class="desc">Café Biela — café clássico em frente ao cemitério</div></div>
+      <div class="row"><span class="time">14:00</span><div class="desc">Rua Florida + Galerías Pacífico<small>Souvenirs e compras de despedida</small></div></div>
+      <div class="row"><span class="time">20:00</span><div class="desc">Jantar de despedida — La Cabrera (Palermo)<small>Melhor churrasco de BA. Reservar com antecedência!</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">21</div><div><div class="day-tit">Qui 21/08 — Chegada Santiago</div><div class="day-sub-txt">Buenos Aires → Santiago</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:30</span><div class="desc">Transfer para AEP (Aeroparque Jorge Newbery)<small>⚠️ NÃO é o EZE! Avisar o motorista: Aeroparque, não Ezeiza.</small></div></div>
+      <div class="row"><span class="time">12:15</span><div class="desc">LA543 AEP → SCL (2h10 direto)</div></div>
+      <div class="row"><span class="time">13:25</span><div class="desc">Chegada em Santiago + check-in Airbnb<small>Agosto em SCL: 3–14°C. Muito frio! Agasalhos reforçados.</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">22</div><div><div class="day-tit">Sex 22/08 — Santiago</div><div class="day-sub-txt">Santiago</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:00</span><div class="desc">Cerro San Cristóbal — teleférico (acessível)<small>Idosos sobem sentados. Vista panorâmica incrível.</small></div></div>
+      <div class="row"><span class="time">12:00</span><div class="desc">Almoço — Mercado Central<small>Peixes e frutos do mar frescos. Grelhados para diabéticos.</small></div></div>
+      <div class="row"><span class="time">14:00</span><div class="desc">Plaza de Armas + La Moneda (exterior)<small>Centro histórico. ~1h30 suave com paradas.</small></div></div>
+      <div class="row"><span class="time">19:30</span><div class="desc">Jantar — El Huerto (Bellavista)<small>Cardápio variado, ótimo para restrições alimentares</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">23</div><div><div class="day-tit">Sáb 23/08 — Cajón del Maipo</div><div class="day-sub-txt">Santiago</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:00</span><div class="desc">Excursão Cajón del Maipo (van privada)<small>Paisagens nevadas. Sem caminhada obrigatória. ~2h de SCL.</small></div></div>
+      <div class="row"><span class="time">13:00</span><div class="desc">Almoço em San José de Maipo — restaurante local</div></div>
+      <div class="row"><span class="time">17:00</span><div class="desc">Retorno Santiago + descanso no Airbnb</div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">24</div><div><div class="day-tit">Dom 24/08 — Lastarria e Museu</div><div class="day-sub-txt">Santiago</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:30</span><div class="desc">Bairro Lastarria — cafés, livrarias, feiras<small>Tranquilo. Ótimo para as adolescentes e compras.</small></div></div>
+      <div class="row"><span class="time">14:00</span><div class="desc">Museo Nacional de Bellas Artes<small>Entrada gratuita aos domingos. Elevador. Acessível.</small></div></div>
+      <div class="row"><span class="time">19:30</span><div class="desc">Jantar — Shopping Alto Las Condes<small>Praça de alimentação aquecida, boa para grupos</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">25</div><div><div class="day-tit">Seg 25/08 — Vinícola</div><div class="day-sub-txt">Santiago</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">09:00</span><div class="desc">Excursão Vale de Casablanca — vinícola (van)<small>~1h de SCL. Passeio sentado. Para diabéticos: cuidado na degustação.</small></div></div>
+      <div class="row"><span class="time">13:00</span><div class="desc">Almoço na vinícola<small>Avisar restrições alimentares ao reservar</small></div></div>
+      <div class="row"><span class="time">19:30</span><div class="desc">Jantar despedida SCL — Astrid y Gastón<small>Reservar com antecedência!</small></div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">27</div><div><div class="day-tit">Qua 27/08 — São Paulo</div><div class="day-sub-txt">Santiago → São Paulo</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">12:00</span><div class="desc">Check-out Airbnb + transfer para SCL</div></div>
+      <div class="row"><span class="time">14:35</span><div class="desc">G3 3357 SCL → AEP (escala Buenos Aires)</div></div>
+      <div class="row"><span class="time">19:40</span><div class="desc">G3 3000 AEP → GRU</div></div>
+      <div class="row"><span class="time">22:25</span><div class="desc">Chegada GRU + hotel próximo ao aeroporto</div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">28</div><div><div class="day-tit">Qui 28/08 — SP + Embarque</div><div class="day-sub-txt">São Paulo → Recife</div></div></div>
+    <div class="card">
+      <div class="row"><span class="time">Manhã</span><div class="desc">Av. Paulista + MASP (opcional)<small>MASP tem rampas e elevadores. Passeio leve.</small></div></div>
+      <div class="row"><span class="time">Almoço</span><div class="desc">Bairro Liberdade — culinária japonesa/asiática</div></div>
+      <div class="row"><span class="time">20:30</span><div class="desc">Transfer para Aeroporto GRU</div></div>
+      <div class="row"><span class="time">22:55</span><div class="desc">AD4152 GRU → REC (direto, 3h)</div></div>
+    </div>
+
+    <div class="day-header"><div class="day-dot">30</div><div><div class="day-tit">Sáb 30/08 — Chegada!</div><div class="day-sub-txt">Recife</div></div></div>
+    <div class="card"><div class="ok-box" style="margin-top:0">🏠 01:55 — Chegada em Recife. Fim de uma viagem incrível em família!</div></div>
+  </div>
+
+  <!-- FINANCEIRO -->
+  <div class="section" id="sec-fin">
+    <div class="fin-grid">
+      <div class="stat"><div class="stat-label">Total pago</div><div class="stat-value" style="color:var(--green)" id="pago-val">R$ 0,00</div></div>
+      <div class="stat"><div class="stat-label">Pessoas quitadas</div><div class="stat-value" id="quit-val">0 / 7</div></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div style="font-size:11px;color:var(--txt2);margin-bottom:14px" id="prog-label">Nenhum pagamento registrado ainda</div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-users"></i> Status por pessoa</div>
+      <div id="pessoas-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-pencil"></i> Registrar pagamento</div>
+      <select id="sel-pessoa" class="inp">
+        <option value="">Selecionar pessoa...</option>
+        <option value="vovo">Vovô (73)</option>
+        <option value="vova">Vovó (71)</option>
+        <option value="irma1">Irmã 1 (46)</option>
+        <option value="irma2">Irmã 2 (43)</option>
+        <option value="irmao">Irmão (40)</option>
+        <option value="sob1">Sobrinha 1 (15)</option>
+        <option value="sob2">Sobrinha 2 (13)</option>
+      </select>
+      <input type="number" id="inp-valor" class="inp" placeholder="Valor pago (R$)" min="0">
+      <input type="text" id="inp-obs" class="inp" placeholder="Observação (ex: passagens pagas)">
+      <button class="btn-primary" onclick="registrarPagamento()">Registrar pagamento</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-trash"></i> Resetar dados</div>
+      <button class="btn-primary" style="background:var(--red)" onclick="resetarDados()">Apagar todos os pagamentos</button>
+    </div>
+  </div>
+
+  <!-- ITENS -->
+  <div class="section" id="sec-itens">
+    <div class="check-progress" id="check-stats">Carregando lista...</div>
+    <div id="checklist-container"></div>
+  </div>
+
+  <!-- EMERGÊNCIAS -->
+  <div class="section" id="sec-emerg">
+    <div class="card" style="border-color:var(--red)">
+      <div class="card-title" style="color:var(--red-txt)"><i class="ti ti-alert-triangle"></i> Emergências médicas</div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--red-bg)"><i class="ti ti-ambulance" style="color:var(--red);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Argentina — SAME</div><div class="emerg-num">107 · Ambulância</div></div><a class="call-btn" href="tel:107">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--red-bg)"><i class="ti ti-shield" style="color:var(--red);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Argentina — Polícia</div><div class="emerg-num">911</div></div><a class="call-btn" href="tel:911">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--red-bg)"><i class="ti ti-ambulance" style="color:var(--red);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Uruguai — Emergência</div><div class="emerg-num">911</div></div><a class="call-btn" href="tel:911">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--red-bg)"><i class="ti ti-ambulance" style="color:var(--red);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Chile — SAMU</div><div class="emerg-num">131 · Ambulância</div></div><a class="call-btn" href="tel:131">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--red-bg)"><i class="ti ti-shield" style="color:var(--red);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Chile — Polícia</div><div class="emerg-num">133</div></div><a class="call-btn" href="tel:133">Ligar</a></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-building"></i> Embaixadas brasileiras</div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--blue-bg)"><i class="ti ti-world" style="color:var(--blue);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Buenos Aires</div><div class="emerg-num">+54 11 4515-2400</div></div><a class="call-btn" href="tel:+541145152400">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--blue-bg)"><i class="ti ti-world" style="color:var(--blue);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Santiago</div><div class="emerg-num">+56 2 2820-5800</div></div><a class="call-btn" href="tel:+56228205800">Ligar</a></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plane"></i> Companhias aéreas</div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--green-bg)"><i class="ti ti-headset" style="color:var(--green);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">GOL</div><div class="emerg-num">0300 115 2121</div></div><a class="call-btn" href="tel:03001152121">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--green-bg)"><i class="ti ti-headset" style="color:var(--green);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">LATAM</div><div class="emerg-num">4002-5700</div></div><a class="call-btn" href="tel:40025700">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--green-bg)"><i class="ti ti-headset" style="color:var(--green);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Aerolíneas Argentinas</div><div class="emerg-num">0810-222-86527</div></div><a class="call-btn" href="tel:081022286527">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--green-bg)"><i class="ti ti-headset" style="color:var(--green);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Azul</div><div class="emerg-num">4003-4040</div></div><a class="call-btn" href="tel:40034040">Ligar</a></div>
+      <div class="emerg-row"><div class="emerg-icon" style="background:var(--green-bg)"><i class="ti ti-ship" style="color:var(--green);font-size:20px"></i></div><div style="flex:1"><div class="emerg-name">Buquebus</div><div class="emerg-num">+54 11 4316-6500</div></div><a class="call-btn" href="tel:+541143166500">Ligar</a></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-heart-rate"></i> Lembretes de saúde</div>
+      <div class="alert-box">Vovô: cartão de identificação com nome, hotel e telefone. Nunca deixar sozinho em locais movimentados.</div>
+      <div class="ok-box">Quimioterapia oral da Vovó: SEMPRE na bagagem de mão. Nunca despachar!</div>
+      <div class="info-box">Asma: levar 2 bombinhas. Evitar ambientes com tapetes, mofo ou muito pó.</div>
+      <div class="alert-box">Cardíacos e diabéticos: meias de compressão nos voos. Levantar a cada 1h.</div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('voos',this)" aria-label="Voos"><i class="ti ti-plane"></i>Voos</button>
+  <button class="nav-btn" onclick="showSection('roteiro',this)" aria-label="Roteiro"><i class="ti ti-calendar"></i>Roteiro</button>
+  <button class="nav-btn" onclick="showSection('fin',this)" aria-label="Financeiro"><i class="ti ti-coin"></i>Finanças</button>
+  <button class="nav-btn" onclick="showSection('itens',this)" aria-label="Itens"><i class="ti ti-checkbox"></i>Itens</button>
+  <button class="nav-btn" onclick="showSection('emerg',this)" aria-label="SOS"><i class="ti ti-alert-triangle"></i>SOS</button>
+</nav>
+
+<script>
+const PESSOAS=[
+  {id:'vovo',nome:'Vovô (73)',cor:'#E8F4FD',tc:'#0C447C',ini:'VÔ'},
+  {id:'vova',nome:'Vovó (71)',cor:'#FAEEDA',tc:'#633806',ini:'VÓ'},
+  {id:'irma1',nome:'Irmã 1 (46)',cor:'#EAF3DE',tc:'#27500A',ini:'I1'},
+  {id:'irma2',nome:'Irmã 2 (43)',cor:'#F3E8FF',tc:'#5B2A8A',ini:'I2'},
+  {id:'irmao',nome:'Irmão (40)',cor:'#E8F4FD',tc:'#0C447C',ini:'IR'},
+  {id:'sob1',nome:'Sobrinha 1 (15)',cor:'#FAEEDA',tc:'#633806',ini:'S1'},
+  {id:'sob2',nome:'Sobrinha 2 (13)',cor:'#EAF3DE',tc:'#27500A',ini:'S2'},
+];
+const ITENS=[
+  {cat:'Documentos',items:['Passaporte válido (+6 meses)','Passagens impressas e no celular','Voucher Airbnb / hotéis','Comprovante reserva Buquebus','Apólice do seguro viagem','Cartão de vacinação (febre amarela)','Cópias na nuvem (Google Drive)']},
+  {cat:'Saúde — Vovô',items:['Medicamentos (+5 dias extra)','Receitas em espanhol','Relatório médico em espanhol','Glicosímetro + fitas + lancetas','Cartão de identificação com hotel e telefone','Meia de compressão para voos']},
+  {cat:'Saúde — Vovó',items:['Quimioterapia oral (bagagem de mão!)','Laudo oncológico em espanhol','Medicamentos para diabetes','Calçado antiderrapante','Bengala ou apoio','Creme hidratante']},
+  {cat:'Saúde — Adultos',items:['Medicamentos de cada um (+5 dias)','Receitas médicas','Glicosímetros e insumos','Meias de compressão (voos)','Remédio para enjoo']},
+  {cat:'Saúde — Sobrinha (asma)',items:['Bombinha inaladora (2 unidades)','Receita da bombinha','Antialérgico','Nebulizador portátil (opcional)']},
+  {cat:'Roupas (inverno — até 3°C)',items:['Casaco de lã ou pluma','Cachecol e gorro','Luvas','Calças térmicas','Meias de lã','Sapatos fechados confortáveis']},
+  {cat:'Tecnologia',items:['Adaptador tomada tipo C e I','Power bank','Chip roaming ou internacional','Google Translate offline','Uber / Cabify instalado']},
+  {cat:'Dinheiro e Pagamentos',items:['Cartão Wise carregado','Limite Wise aumentado no app','Cartão Visa/Master backup','Dólares em espécie (notas grandes e perfeitas)']},
+];
+
+function getState(){try{return JSON.parse(localStorage.getItem('viajem26')||'{}')}catch(e){return{}}}
+function saveState(s){try{localStorage.setItem('viajem26',JSON.stringify(s))}catch(e){}}
+let state=getState();
+if(!state.pagamentos)state.pagamentos={};
+if(!state.obs)state.obs={};
+if(!state.checks)state.checks={};
+
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderFin(){
+  let totalPago=0,quitadas=0;
+  let html='';
+  PESSOAS.forEach(p=>{
+    const pago=state.pagamentos[p.id]||0;
+    totalPago+=pago;
+    if(pago>0)quitadas++;
+    const obs=state.obs[p.id]?`<div style="font-size:11px;color:var(--txt2)">${state.obs[p.id]}</div>`:'';
+    html+=`<div class="person-row">
+      <div class="avatar" style="background:${p.cor};color:${p.tc}">${p.ini}</div>
+      <div class="person-info"><div class="person-name">${p.nome}</div>${obs}</div>
+      <span class="p-badge ${pago>0?'paid':'pending'}">${pago>0?'R$ '+pago.toLocaleString('pt-BR',{minimumFractionDigits:2}):'Pendente'}</span>
+    </div>`;
+  });
+  document.getElementById('pessoas-list').innerHTML=html;
+  document.getElementById('pago-val').textContent='R$ '+totalPago.toLocaleString('pt-BR',{minimumFractionDigits:2});
+  document.getElementById('quit-val').textContent=quitadas+' / 7';
+  const pct=Math.round((quitadas/7)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=pct>0?quitadas+' de 7 pessoas com pagamento registrado':'Nenhum pagamento registrado ainda';
+}
+
+function registrarPagamento(){
+  const pid=document.getElementById('sel-pessoa').value;
+  const val=parseFloat(document.getElementById('inp-valor').value);
+  const obs=document.getElementById('inp-obs').value.trim();
+  if(!pid||isNaN(val)||val<=0){alert('Selecione a pessoa e informe o valor.');return;}
+  state.pagamentos[pid]=(state.pagamentos[pid]||0)+val;
+  if(obs)state.obs[pid]=obs;
+  saveState(state);
+  document.getElementById('inp-valor').value='';
+  document.getElementById('inp-obs').value='';
+  document.getElementById('sel-pessoa').value='';
+  renderFin();
+}
+
+function resetarDados(){
+  if(!confirm('Apagar todos os pagamentos registrados?'))return;
+  state.pagamentos={};state.obs={};
+  saveState(state);renderFin();
+}
+
+function renderChecklist(){
+  let total=0,checked=0,html='';
+  ITENS.forEach(cat=>{
+    html+=`<div class="check-cat">${cat.cat}</div><div class="card">`;
+    cat.items.forEach((item,i)=>{
+      const key=cat.cat+'_'+i;
+      const done=!!state.checks[key];
+      total++;if(done)checked++;
+      html+=`<div class="check-item" onclick="toggleCheck('${key}')">
+        <div class="check-box${done?' done':''}" id="box-${key}"><i class="ti ti-check"></i></div>
+        <div class="check-label${done?' done':''}" id="lbl-${key}">${item}</div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('checklist-container').innerHTML=html;
+  const pct=total>0?Math.round((checked/total)*100):0;
+  document.getElementById('check-stats').textContent=`${checked} de ${total} itens marcados — ${pct}% concluído`;
+}
+
+function toggleCheck(key){
+  state.checks[key]=!state.checks[key];
+  saveState(state);
+  document.getElementById('box-'+key).classList.toggle('done',state.checks[key]);
+  document.getElementById('lbl-'+key).classList.toggle('done',state.checks[key]);
+  let total=0,checked=0;
+  ITENS.forEach(cat=>cat.items.forEach((_,i)=>{total++;if(state.checks[cat.cat+'_'+i])checked++;}));
+  const pct=Math.round((checked/total)*100);
+  document.getElementById('check-stats').textContent=`${checked} de ${total} itens marcados — ${pct}% concluído`;
+}
+
+renderFin();
+renderChecklist();
+</script>
+</body>
+</html>
